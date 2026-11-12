@@ -1,0 +1,100 @@
+
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    padding: 20px;
+}
+
+/* Contenedor de tarjetas */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    width: 100%;
+}
+
+/* Diseño de cada tarjeta */
+.card {
+    background: #ffffff;
+    padding: 25px 22px;
+    min-height: 210px;
+
+    border-left: 4px solid;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Iconos */
+.icon {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+/* Títulos */
+.card h3 {
+    font-size: 15px;
+    color: #263238;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* Cantidades */
+.card h1 {
+    font-size: 32px;
+    color: #172b35;
+    margin-bottom: 12px;
+}
+
+/* Descripciones */
+.card p {
+    font-size: 12px;
+    color: #87949b;
+}
+
+/* Colores de cada tarjeta */
+.total {
+    border-left-color: #3498db;
+}
+
+.operativo {
+    border-left-color: #27ae60;
+}
+
+.mantenimiento {
+    border-left-color: #e67e22;
+}
+
+.incidencias {
+    border-left-color: #e74c3c;
+}
+
+/* Adaptación para tablets */
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 550px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}

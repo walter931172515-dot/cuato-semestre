@@ -1,0 +1,158 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #91acd7;
+    font-family: Arial, sans-serif;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* SERVICIOS */
+.servicios {
+    background: #f7faff;
+    width: 85%;
+    min-height: 320px;
+    padding: 65px 20px 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.servicios h1 {
+    font-size: 32px;
+    color: #101044;
+}
+
+.servicios p {
+    font-size: 20px;
+    color: #555;
+}
+
+.tarjetas {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    width: 85%;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 33.33%;
+    text-align: left;
+    box-shadow: 0 3px 8px #ccc;
+}
+
+.card h3 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin-bottom: 12px;
+}
+
+.card a {
+    color: #2455a4;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+button {
+    background: #2455ed;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+}
+
+/* GALERÍA */
+.galeria {
+    background: white;
+    width: 85%;
+    padding: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.galeria img {
+    width: calc(33.33% - 3px);
+    height: 250px;
+    object-fit: cover;
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 5px;
+    }
+
+    .servicios, .galeria {
+        width: 100%;
+    }
+
+    .tarjetas {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .galeria img {
+        width: calc(50% - 2px);
+    }
+}
+/* EFECTO AL PASAR EL MOUSE */
+.galeria img {
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.galeria img:hover {
+    transform: scale(1.1);
+    filter: brightness(70%);
+}
+
+/* EFECTO PARA EL TITULO */
+.servicios h1 {
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.servicios h1:hover {
+    color: blue;
+    transform: scale(1.05);
+}
+
+/* EFECTO PARA LOS TEXTOS */
+.servicios p:hover {
+    color: blue;
+    cursor: pointer;
+}
+
+/* EFECTO PARA LOS SUBTITULOS */
+.card h3:hover {
+    color: blue;
+    transform: translateX(5px);
+    cursor: pointer;
+}
+
+/* EFECTO PARA LOS ENLACES */
+.card a:hover {
+    color: red;
+    font-size: 14px;
+}
