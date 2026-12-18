@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Recursos TI - APSTI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f3f6fa;
+      color: #263445;
+      padding: 15px;
+    }
+
+    .panel {
+      max-width: 1550px;
+      min-height: 100vh;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      grid-template-rows: 65px 1fr;
+      grid-template-areas:
+        "header header"
+        "sidebar main";
+      gap: 8px;
+    }
+
+    .header {
+      grid-area: header;
+      background: #17436e;
+      color: white;
+      border-radius: 8px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .admin {
+      font-size: 13px;
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background: #1e2b3e;
+      color: white;
+      border-radius: 8px 8px 0 0;
+      padding: 18px 16px;
+    }
+
+    .sidebar h2 {
+      font-size: 13px;
+      margin: 0 0 20px;
+    }
+
+    .menu {
+      display: grid;
+      gap: 7px;
+    }
+
+    .menu a {
+      display: block;
+      padding: 13px 9px;
+      color: #f4f7fb;
+      background: #344459;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 13px;
+      transition: background .2s, transform .2s;
+    }
+
+    .menu a:hover {
+      background: #42617f;
+      transform: translateX(3px);
+    }
+
+    .main {
+      grid-area: main;
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      align-content: start;
+      gap: 22px;
+    }
+
+    .welcome h2 {
+      color: #17436e;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: #758294;
+      font-size: 13px;
+    }
+
+    .statistics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      min-height: 98px;
+      color: white;
+      border-radius: 8px;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 10px;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .stat-card h3 {
+      font-size: 12px;
+    }
+
+    .stat-card strong {
+      font-size: 28px;
+    }
+
+    .blue { background: #2863e8; }
+    .green { background: #16a34a; }
+    .orange { background: #ed570b; }
+    .red { background: #dc2424; }
+
+    .activities {
+      background: #f0f4fa;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .activities h2 {
+      color: #17436e;
+      font-size: 19px;
+      margin-bottom: 14px;
+    }
+
+    .activities ul {
+      padding-left: 25px;
+      display: grid;
+      gap: 14px;
+      color: #465365;
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      .statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+
+      .panel {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "main";
+      }
+
+      .header {
+        min-height: 70px;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 12px;
+      }
+
+      .header h1 { font-size: 19px; }
+      .admin { justify-self: end; }
+
+      .sidebar { padding: 14px; }
+      .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main { padding: 15px; }
+      .statistics { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .stat-card { min-height: 90px; }
+    }
+    
+
+    @media (max-width: 380px) {
+      .statistics, .menu { grid-template-columns: 1fr; }
+    }
+    .servidores { display: grid; gap: 10px; }
+.srv { background: #fff; padding: 15px; border-radius: 8px; }
+.principal { grid-row: span 2; min-height: 110px; background: #eef4ff; border-left: 5px solid #1e3a5f; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <header class="header">
+      <h1>GESTIÓN DE RECURSOS TI - APSTI</h1>
+      <div class="admin">Administrador | 😎</div>
+    </header>
+
+    <aside class="sidebar">
+      <h2>MENÚ PRINCIPAL</h2>
+      <nav class="menu">
+        <a href="#">🏠 Inicio</a>
+        <a href="#">👥 Usuarios</a>
+        <a href="#">💻 Equipos informáticos</a>
+        <a href="#">🌐 Redes</a>
+        <a href="#">📊 Reportes</a>
+        <a href="#">⚙️ Configuración</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="welcome">
+        <h2>Panel de Administración</h2>
+        <p>Bienvenido al sistema de gestión de recursos tecnológicos, administrado por los estudiantes del cuarto semestre.</p>
+      </section>
+
+      <section class="statistics">
+        <article class="stat-card blue">
+          <h3>Computadoras registradas</h3>
+          <strong>50</strong>
+        </article>
+        <article class="stat-card green">
+          <h3>Equipos operativos</h3>
+          <strong>35</strong>
+        </article>
+        <article class="stat-card orange">
+          <h3>En mantenimiento</h3>
+          <strong>10</strong>
+        </article>
+        <article class="stat-card red">
+          <h3>Equipos dados de baja</h3>
+          <strong>5</strong>
+        </article>
+      </section>
+
+      <section class="activities">
+        <h2>Actividades recientes</h2>
+        <div class="servidores">
+  <div class="srv principal">🖥️ <b>Servidor Principal</b><br>● En línea - 192.168.1.10</div>
+  <div class="srv">🌐 <b>Servidor Web</b><br>● En línea - 192.168.1.11</div>
+  <div class="srv">📁 <b>Servidor de Archivos</b><br>● En línea - 192.168.1.12</div>
+</div>
+        <ul>
+          <li>Actualización de software en PC-01.</li>
+          <li>Mantenimiento preventivo en PC-05.</li>
+          <li>Configuración de red en laboratorio 2.</li>
+          <li>Registro de nuevos equipos informáticos.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
